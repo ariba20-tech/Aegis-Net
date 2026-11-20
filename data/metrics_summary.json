@@ -1,0 +1,12 @@
+{
+  "total_encounters_evaluated": 4,
+  "retry_trigger_rate_pct": 0.0,
+  "mean_initial_confidence_pct": 85.0,
+  "mean_final_confidence_pct": 90.0,
+  "mean_confidence_gain_pct": 5.0,
+  "mean_turnaround_latency_ms": 20.01,
+  "total_conflicts_surfaced": 0,
+  "triage_distribution": {
+    "RED": 4
+  }
+}
