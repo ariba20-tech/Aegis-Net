@@ -43,9 +43,16 @@ report = AgentFindingReport(
 ---
 
 ## 📂 File Architecture
-- `dicom_processor.py`: Ingestion, windowing, and standardization of DICOM images.
-- `vision_agent.py`: Biomedical VLM inference for medical image interpretation.
-- `ehr_agent.py`: Clinical NLP pipeline for extracting entities, relations, and negation.
-- `vitals_agent.py`: Time-series anomaly detection and signal processing for ECG / SpO₂.
-- `fhir_normalizer.py`: Units normalization (e.g. mg/dL vs mmol/L) and FHIR observation alignment.
+- `dicom_processor.py`: Ingestion, windowing, CLAHE contrast enhancement, and standardization of DICOM / medical images.
+- `vision_agent.py`: Zonal radiomics & Biomedical VLM inference for chest radiographs and medical images.
+- `ehr_agent.py`: Negation-aware Clinical NLP pipeline for extracting symptoms, cardiopulmonary diagnoses, and normalized lab values.
+- `vitals_agent.py`: Time-series anomaly detection, trend slope analysis, Shock Index/MAP, and PhysioNet/MIMIC-IV-ED telemetry processing.
+- `fhir_normalizer.py`: Units normalization (e.g. °F→°C, mg/dL vs mmol/L, SpO₂) and FHIR R4 `Observation` alignment with LOINC/UCUM codes.
+- `dataset_loader.py`: Real-dataset adapters for MTSamples (`data/raw/mtsamples.csv`), MIMIC-IV-ED (`data/raw/mimic_demo/`), PhysioNet `.psv` telemetry, and LangGraph `EncounterState` conversion.
+
+## 🧪 Running on Real Datasets (MTSamples)
+Place `mtsamples.csv` in `data/raw/mtsamples.csv` and run:
+```bash
+python -m aegis.ingestion.dataset_loader
+```
 
